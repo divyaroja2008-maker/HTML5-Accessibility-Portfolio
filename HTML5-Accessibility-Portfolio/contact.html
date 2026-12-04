@@ -3,76 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact me through my portfolio website.">
-    <title>Contact Me | My Portfolio</title>
+    <meta name="description" content="Contact Divya Roja, ECE student and aspiring developer.">
+    <title>Contact | Divya Roja</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
-    <a href="#main-content" class="skip-link">
-        Skip to main content
-    </a>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <header>
-        <h1>Contact Me</h1>
+        <h1>Divya Roja R</h1>
+        <p>Electronics and Communication Engineering Student</p>
 
         <nav aria-label="Main navigation">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html" aria-current="page">Contact</a></li>
-            </ul>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="contact.html" aria-current="page">Contact</a>
         </nav>
     </header>
 
     <main id="main-content">
+        <section>
+            <h2>Contact Me</h2>
+            <p>Feel free to send me a message using the form below.</p>
 
-        <section class="interests">
-            <h2>Get in Touch</h2>
+            <form id="contactForm">
 
-            <p>
-                Thank you for visiting my portfolio.
-                You can contact me using the form below.
-            </p>
+                <div>
+                    <label for="name">Your Name:</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                    >
+                </div>
 
-            <form id="contact-form">
+                <div>
+                    <label for="email">Your Email:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                    >
+                </div>
 
-                <p>
-                    <label for="name">Full Name:</label>
-                    <input type="text" id="name"
-                           name="name" required>
-                </p>
+                <div>
+                    <label for="subject">Subject:</label>
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        required
+                    >
+                </div>
 
-                <p>
-                    <label for="email">Email Address:</label>
-                    <input type="email" id="email"
-                           name="email" required>
-                </p>
+                <div>
+                    <label for="message">Message:</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        required
+                    ></textarea>
+                </div>
 
-                <p>
-                    <label for="message">Your Message:</label>
-                    <textarea id="message" name="message"
-                              rows="5" required></textarea>
-                </p>
+                <button type="submit">Submit</button>
 
-                <button type="submit" class="button">
-                    Send Message
-                </button>
-
-                <p id="form-status" role="status"
-                   aria-live="polite"></p>
+                <p id="formStatus" role="status" aria-live="polite"></p>
 
             </form>
         </section>
-
     </main>
 
     <footer>
-        <p>&copy; 2026 My Portfolio. All rights reserved.</p>
+        <p>&copy; 2026 Divya Roja R. All rights reserved.</p>
     </footer>
+
+    <script src="js/script.js"></script>
 
 </body>
 </html>
