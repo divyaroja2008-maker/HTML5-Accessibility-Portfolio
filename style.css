@@ -1,0 +1,307 @@
+
+/* 1. CSS VARIABLES */
+:root {
+    --primary: #172554;
+    --accent: #2563eb;
+    --background: #f4f7fc;
+    --surface: #ffffff;
+    --text: #222222;
+    --muted: #64748b;
+    --border: #dbe3ef;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 2. DARK MODE VARIABLES */
+body.dark-theme {
+    --primary: #0f172a;
+    --accent: #60a5fa;
+    --background: #111827;
+    --surface: #1f2937;
+    --text: #f9fafb;
+    --muted: #cbd5e1;
+    --border: #475569;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* 3. GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+}
+
+button, input, textarea, a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* 4. HEADER */
+header {
+    background: var(--primary);
+    color: white;
+    padding: 25px 5%;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+/* 5. FLEXBOX NAVIGATION */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover,
+nav a:focus {
+    color: #93c5fd;
+}
+
+/* 6. THEME BUTTON */
+.theme-toggle {
+    margin-top: 18px;
+    padding: 10px 20px;
+    border: 1px solid white;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    transition: 0.3s;
+}
+
+.theme-toggle:hover {
+    background: white;
+    color: var(--primary);
+}
+
+/* 7. MAIN CONTENT - CSS GRID */
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    width: min(1100px, 90%);
+    margin: 35px auto;
+}
+
+/* 8. HERO SECTION */
+.hero {
+    background: var(--surface);
+    text-align: center;
+    padding: 80px 25px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.hero h2 {
+    color: var(--accent);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+/* 9. BUTTON */
+.button {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    opacity: 0.85;
+}
+
+/* 10. INTERESTS - CSS GRID */
+.interests {
+    background: var(--surface);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.interests h2 {
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.interests ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding-left: 25px;
+}
+
+/* 11. OTHER CONTENT SECTIONS */
+section {
+    margin-bottom: 10px;
+}
+
+h2, h3 {
+    line-height: 1.3;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+/* 12. FORMS */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+form p {
+    margin-bottom: 18px;
+}
+
+form button {
+    padding: 12px 25px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+/* 13. FORM STATUS */
+#formStatus {
+    color: #16a34a;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 15px;
+    padding: 10px;
+}
+
+/* 14. FOOTER */
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* 15. ACCESSIBILITY */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 10px;
+    background: white;
+    color: black;
+    padding: 10px;
+}
+
+.skip-link:focus {
+    left: 10px;
+    z-index: 100;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
+}
+
+/* 16. TABLET RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    header {
+        padding: 20px 15px;
+    }
+
+    .hero {
+        padding: 55px 20px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    .interests ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 17. MOBILE RESPONSIVE DESIGN */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    main {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    .interests {
+        padding: 22px;
+    }
+
+    footer {
+        padding: 15px;
+    }
+}
+
+/* 18. REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
