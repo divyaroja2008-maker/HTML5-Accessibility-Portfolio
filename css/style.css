@@ -1,4 +1,26 @@
 
+/* CSS Variables */
+:root {
+    --primary: #172554;
+    --accent: #2563eb;
+    --background: #f4f7fc;
+    --surface: #ffffff;
+    --text: #222222;
+    --muted: #64748b;
+    --border: #dbe3ef;
+}
+
+/* Dark Mode */
+body.dark-theme {
+    --primary: #0f172a;
+    --accent: #60a5fa;
+    --background: #0f172a;
+    --surface: #1e293b;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --border: #475569;
+}
+
 /* Reset */
 * {
     margin: 0;
@@ -6,21 +28,20 @@
     box-sizing: border-box;
 }
 
-/* General Styling */
 html {
     scroll-behavior: smooth;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background: #f4f7fc;
-    color: #222;
+    background: var(--background);
+    color: var(--text);
     line-height: 1.7;
 }
 
 /* Header */
 header {
-    background: #172554;
+    background: var(--primary);
     color: white;
     padding: 25px;
     text-align: center;
@@ -74,15 +95,16 @@ textarea:focus-visible {
     outline-offset: 4px;
 }
 
-/* Hero Section */
+/* Hero */
 .hero {
-    background: white;
+    background: var(--surface);
+    color: var(--text);
     text-align: center;
     padding: 80px 20px;
 }
 
 .hero h2 {
-    color: #172554;
+    color: var(--accent);
     font-size: 32px;
     margin-bottom: 15px;
 }
@@ -95,7 +117,7 @@ textarea:focus-visible {
 /* Button */
 .button {
     display: inline-block;
-    background: #2563eb;
+    background: var(--accent);
     color: white;
     padding: 12px 25px;
     border-radius: 8px;
@@ -103,28 +125,50 @@ textarea:focus-visible {
 }
 
 .button:hover {
-    background: #1e40af;
+    opacity: 0.85;
+}
+
+/* Dark Mode Button */
+.theme-toggle {
+    margin-top: 15px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+}
+
+/* Main Content */
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
 }
 
 /* Interests */
 .interests {
     padding: 35px;
     max-width: 900px;
+    width: 100%;
     margin: auto;
 }
 
 .interests h2 {
     margin-bottom: 15px;
-    color: #172554;
+    color: var(--accent);
 }
 
 .interests ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
     padding-left: 25px;
 }
 
 /* Footer */
 footer {
-    background: #172554;
+    background: var(--primary);
     color: white;
     text-align: center;
     padding: 20px;
@@ -148,8 +192,10 @@ textarea {
     width: 100%;
     padding: 12px;
     margin-top: 8px;
-    border: 1px solid #777;
+    border: 1px solid var(--border);
     border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
 }
 
 form p {
@@ -165,13 +211,31 @@ form p {
 }
 
 /* Responsive Design */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     nav ul {
         gap: 12px;
     }
 
+    .hero {
+        padding: 55px 15px;
+    }
+
     .hero h2 {
         font-size: 25px;
+    }
+
+    .interests ul {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .interests {
+        padding: 20px;
     }
 }
 
